@@ -9,6 +9,8 @@ module "oci_lz_compartments" {
   compartments_configuration = var.compartments_configuration
   compartments_dependency    = local.ext_dep_compartments_map
   tags_dependency            = local.tags_dependency
+
+  depends_on = [time_sleep.tag_propagation]  
 }
 
 module "oci_lz_groups" {
