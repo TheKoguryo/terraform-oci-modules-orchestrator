@@ -163,155 +163,172 @@ locals {
 
 ### Writing compartments output to bucket
 resource "oci_objectstorage_object" "compartments" {
+  provider  = oci.home  
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.compartments_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.compartments_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.compartments_output_file_name}" : local.compartments_output_file_name
+  object    = local.oci_object_prefix_for_cross_region != null ? "${local.oci_object_prefix_for_cross_region}/${local.compartments_output_file_name}" : local.compartments_output_file_name
 }
 
 ### Writing identity domains output to bucket
 resource "oci_objectstorage_object" "identity_domains" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.identity_domains_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.identity_domains_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.identity_domains_output_file_name}" : local.identity_domains_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.identity_domains_output_file_name}" : local.identity_domains_output_file_name
 }
 
 ### Writing networking output to OCI bucket
 resource "oci_objectstorage_object" "networking" {
+  provider  = oci.home
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.network_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.networking_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.networking_output_file_name}" : local.networking_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.networking_output_file_name}" : local.networking_output_file_name
 }
 
 ### Writing notifications topics output to OCI bucket
 resource "oci_objectstorage_object" "topics" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.topics_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.topics_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.topics_output_file_name}" : local.topics_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.topics_output_file_name}" : local.topics_output_file_name
 }
 
 ### Writing streams output to OCI bucket
 resource "oci_objectstorage_object" "streams" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.streams_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.streams_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.streams_output_file_name}" : local.streams_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.streams_output_file_name}" : local.streams_output_file_name
 }
 
 ### Writing service logs output to OCI bucket
 resource "oci_objectstorage_object" "service_logs" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.service_logs_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.service_logs_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.service_logs_output_file_name}" : local.service_logs_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.service_logs_output_file_name}" : local.service_logs_output_file_name
 }
 
 ### Writing custom logs output to OCI bucket
 resource "oci_objectstorage_object" "custom_logs" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.custom_logs_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.custom_logs_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.custom_logs_output_file_name}" : local.custom_logs_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.custom_logs_output_file_name}" : local.custom_logs_output_file_name
 }
 
 ### Writing vaults output to OCI bucket
 resource "oci_objectstorage_object" "vaults" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.vaults_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.vaults_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.vaults_output_file_name}" : local.vaults_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.vaults_output_file_name}" : local.vaults_output_file_name
 }
 
 ### Writing keys output to OCI bucket
 resource "oci_objectstorage_object" "keys" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.keys_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.keys_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.keys_output_file_name}" : local.keys_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.keys_output_file_name}" : local.keys_output_file_name
 }
 
 ### Writing bastions output to OCI bucket
 resource "oci_objectstorage_object" "bastions" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.bastions_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.bastions_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.bastions_output_file_name}" : local.bastions_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.bastions_output_file_name}" : local.bastions_output_file_name
 }
 
 ### Writing tags output to OCI bucket
 resource "oci_objectstorage_object" "tags" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.tags_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.tags_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.tags_output_file_name}" : local.tags_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.tags_output_file_name}" : local.tags_output_file_name
 }
 
 ### Writing instances output to OCI bucket
 resource "oci_objectstorage_object" "instances" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.instances_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.instances_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.instances_output_file_name}" : local.instances_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.instances_output_file_name}" : local.instances_output_file_name
 }
 
 ### Writing NLBs output to OCI bucket
 resource "oci_objectstorage_object" "nlbs" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.nlbs_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.nlbs_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.nlbs_output_file_name}" : local.nlbs_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.nlbs_output_file_name}" : local.nlbs_output_file_name
 }
 
 ### Writing OKE output to OCI bucket
 resource "oci_objectstorage_object" "oke" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.oke_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.oke_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.oke_output_file_name}" : local.oke_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.oke_output_file_name}" : local.oke_output_file_name
 }
 
 ### Writing OCVS output to OCI bucket
 resource "oci_objectstorage_object" "ocvs" {
+  provider  = oci.home    
   count     = var.save_output && (lower(var.configuration_source) == "ocibucket" || lower(var.url_dependency_source) == "ocibucket") && local.ocvs_output != null ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = jsonencode(local.ocvs_output)
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.ocvs_output_file_name}" : local.ocvs_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.ocvs_output_file_name}" : local.ocvs_output_file_name
 }
 
 ### Writing Cloud Exadata Database output to OCI bucket
 resource "oci_objectstorage_object" "cloud_exadata_database" {
+  provider  = oci.home    
   count     = local.publish_cloud_exadata_database_output && local.writes_outputs_to_oci_bucket ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.cloud_exadata_database_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.cloud_exadata_database_output_file_name}" : local.cloud_exadata_database_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.cloud_exadata_database_output_file_name}" : local.cloud_exadata_database_output_file_name
 }
 
 ### Writing Autonomous Database output to OCI bucket
 resource "oci_objectstorage_object" "autonomous_databases" {
+  provider  = oci.home    
   count     = local.publish_autonomous_databases_output && local.writes_outputs_to_oci_bucket ? 1 : 0
   bucket    = coalesce(var.oci_configuration_bucket, var.url_dependency_source_oci_bucket, "__void__")
   content   = local.autonomous_databases_content
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_object_prefix != null ? "${var.oci_object_prefix}/${local.autonomous_databases_output_file_name}" : local.autonomous_databases_output_file_name
+  object    = local.oci_object_prefix != null ? "${local.oci_object_prefix}/${local.autonomous_databases_output_file_name}" : local.autonomous_databases_output_file_name
 }
 
 # Github 
@@ -681,4 +698,36 @@ output "output_string" {
 
 output "region" {
   value = var.region
+}
+
+output "oci_configuration_objects" {
+  value = local.oci_configuration_objects
+}
+
+output "oci_dependency_objects" {
+  value = local.oci_dependency_objects
+}
+
+#output "all_input_configs" {
+#  value = local.all_input_configs
+#}
+
+output "oci_object_prefix" {
+  value = local.oci_object_prefix
+}
+
+output "oci_object_prefix_for_cross_region" {
+  value = local.oci_object_prefix_for_cross_region
+}
+
+output "selected_operation_key" {
+  value = local.selected_operation_key
+}
+
+output "all_dependencies_keys" {
+  value = local.all_dependencies_keys
+}
+
+output "all_dependencies_map" {
+  value = local.all_dependencies_map
 }

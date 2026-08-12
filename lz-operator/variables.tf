@@ -54,7 +54,7 @@ variable "input_config_files_urls" {
 
 variable "save_output" {
   type        = bool
-  default     = false
+  default     = true
   description = "Whether to save the module output. This is typically done when the output is used as the input to another module."
 }
 
@@ -68,32 +68,32 @@ variable "output_format" {
   }
 }
 
-variable "oci_object_prefix" {
-  type        = string
-  default     = null
-  description = "The OCI object prefix. Use this to organize the output and avoid overwriting when you run multiple instances of this stack. The object name is appended to the provided prefix, like oci_object_prefix/object_name."
-}
+#variable "oci_object_prefix" {
+#  type        = string
+#  default     = null
+#  description = "The OCI object prefix. Use this to organize the output and avoid overwriting when you run multiple instances of this stack. The object name is appended to the provided prefix, like oci_object_prefix/object_name."
+#}
 
 variable "configuration_source" {
   type        = string
-  default     = "url"
+  default     = "ocibucket"
   description = "The source where configuration files are pulled from."
 }
 variable "oci_configuration_bucket" {
   type        = string
-  default     = null
+  default     = "oci-landing-zone-runtime-bucket"
   description = "The OCI Object Storage bucket where Landing Zone configuration files are kept."
 }
-variable "oci_configuration_objects" {
-  type        = list(string)
-  default     = null
-  description = "The OCI Object Storage objects containing the Landing Zone configurations."
-}
-variable "oci_dependency_objects" {
-  type        = list(string)
-  default     = null
-  description = "The OCI Object Storage objects containing stack dependencies."
-}
+#variable "oci_configuration_objects" {
+#  type        = list(string)
+#  default     = null
+#  description = "The OCI Object Storage objects containing the Landing Zone configurations."
+#}
+#variable "oci_dependency_objects" {
+#  type        = list(string)
+#  default     = null
+#  description = "The OCI Object Storage objects containing stack dependencies."
+#}
 
 variable "github_configuration_repo" {
   type    = string
@@ -170,3 +170,103 @@ variable "local_dependency_file_paths" {
   default     = []
 }
 
+# Operation Type
+variable "operation_type" {
+  type    = string
+  default = null
+}
+variable "workflow_step" {
+  type    = string
+  default = ""
+}
+
+# New Project
+variable "project_name" {
+  type    = string
+  default = "proj1"
+}
+variable "project_display_name" {
+  type    = string
+  default = "Project 1"
+}
+
+#
+variable "network_hub_model" {
+  type    = string
+  default = "Hub E"
+}
+
+# Hub
+variable "hub_vcn_cidr" {
+  type    = string
+  default = "10.1.0.0/21"
+}
+variable "hub_lb_subnet_cidr" {
+  type    = string
+  default = "10.1.0.0/24"
+}
+variable "hub_mgmt_subnet_cidr" {
+  type    = string
+  default = "10.1.1.0/24"
+}
+variable "hub_monitoring_subnet_cidr" {
+  type    = string
+  default = "10.1.2.0/24"
+}
+variable "hub_dns_subnet_cidr" {
+  type    = string
+  default = "10.1.3.0/24"
+}
+variable "bastion_private_endpoint_cidr" {
+  type    = string
+  default = "10.1.1.123/32"
+}
+
+# Prod
+variable "prod_vcn_cidr" {
+  type    = string
+  default = "10.1.64.0/21"
+}
+variable "prod_web_subnet_cidr" {
+  type    = string
+  default = "10.1.64.0/24"
+}
+variable "prod_app_subnet_cidr" {
+  type    = string
+  default = "10.1.65.0/24"
+}
+variable "prod_db_subnet_cidr" {
+  type    = string
+  default = "10.1.66.0/24"
+}
+variable "prod_infra_subnet_cidr" {
+  type    = string
+  default = "10.1.67.0/24"
+}
+
+# PreProd
+variable "preprod_vcn_cidr" {
+  type    = string
+  default = "10.1.128.0/21"
+}
+variable "preprod_web_subnet_cidr" {
+  type    = string
+  default = "10.1.128.0/24"
+}
+variable "preprod_app_subnet_cidr" {
+  type    = string
+  default = "10.1.129.0/24"
+}
+variable "preprod_db_subnet_cidr" {
+  type    = string
+  default = "10.1.130.0/24"
+}
+variable "preprod_infra_subnet_cidr" {
+  type    = string
+  default = "10.1.131.0/24"
+}
+variable "deploy_cross_region_resources" {
+  type        = bool
+  default     = true
+  description = "The region for deployment of regional resources. IAM cross-region resources are transparently deployed through the tenancy home region. Once they have been deployed, they do not need to be redeployed when provisioning resources in another region."
+}

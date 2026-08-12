@@ -2,10 +2,11 @@
 # Licensed under the Universal Permissive License v 1.0 as shown at https://oss.oracle.com/licenses/upl.
 
 data "oci_objectstorage_object" "dependencies" {
-  count     = lower(var.configuration_source) == "ocibucket" && var.oci_configuration_bucket != null && var.oci_dependency_objects != null ? length(var.oci_dependency_objects) : 0
+  provider  = oci.home  
+  count     = lower(var.configuration_source) == "ocibucket" && var.oci_configuration_bucket != null && local.oci_dependency_objects != null ? length(local.oci_dependency_objects) : 0
   bucket    = var.oci_configuration_bucket
   namespace = data.oci_objectstorage_namespace.this[0].namespace
-  object    = var.oci_dependency_objects[count.index]
+  object    = local.oci_dependency_objects[count.index]
 }
 
 data "github_repository_file" "dependencies" {
@@ -50,8 +51,8 @@ locals {
       content   = file.content
     }],
     [for idx, object in data.oci_objectstorage_object.dependencies : {
-      source    = var.oci_dependency_objects[idx]
-      extension = lower(reverse(split(".", var.oci_dependency_objects[idx]))[0])
+      source    = local.oci_dependency_objects[idx]
+      extension = lower(reverse(split(".", local.oci_dependency_objects[idx]))[0])
       content   = object.content
     }],
     [for idx, file in data.github_repository_file.dependencies : {
@@ -73,11 +74,18 @@ locals {
     try(jsondecode(config.content), yamldecode(config.content))
   ]
 
-  all_dependencies_keys = flatten([for value in local.all_dependencies : keys(value) if length(local.all_dependencies) > 0])
+  # Merge dependency objects with the same top-level key (for example, compartments)
+  # from multiple input files. When nested keys overlap, the later file takes precedence.
+  #all_dependencies_keys = flatten([for value in local.all_dependencies : keys(value) if length(local.all_dependencies) > 0])
+  all_dependencies_keys = distinct(flatten([for value in local.all_dependencies : keys(value) if length(local.all_dependencies) > 0]))
 
+  #all_dependencies_map = { for key in local.all_dependencies_keys :
+  #  key => [for config in local.all_dependencies : config[key] if contains(keys(config), key)][0]
+  #if length(local.all_dependencies_keys) > 0 }
   all_dependencies_map = { for key in local.all_dependencies_keys :
-    key => [for config in local.all_dependencies : config[key] if contains(keys(config), key)][0]
+    key => merge([for config in local.all_dependencies : config[key] if contains(keys(config), key)]...)
   if length(local.all_dependencies_keys) > 0 }
+  
 
   merged_dependencies = local.all_dependencies_map
 

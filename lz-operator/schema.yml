@@ -12,13 +12,59 @@ locale: "en"
 logoUrl: "https://objectstorage.us-ashburn-1.oraclecloud.com/p/taf6kC9fSJyQDNSYbxvqxS_JsdnSu56oFZ3-1h5vI7-WfJUv77mplChopLxZPePW/n/ociateam/b/cis-landing-zone/o/landing_zone_130.png"
 
 variableGroups:
-  - title: "Region"
+  - title: "Day 2 Provisioning"
     visible: true
+    variables:
+      - operation_type
+      - workflow_step
+    
+  - title: "New Project"
+    visible: true
+    variables:
+      - deploy_cross_region_resources 
+      - project_name
+      - project_display_name
+
+  - title: "Network Hub Model"
+    visible: true
+    variables:      
+      - network_hub_model
+
+  - title: "Networking - Hub VCN"
+    visible: true  
+    variables:
+      - hub_vcn_cidr
+      - hub_lb_subnet_cidr
+      - hub_mgmt_subnet_cidr
+      - hub_monitoring_subnet_cidr
+      - hub_dns_subnet_cidr
+      - bastion_private_endpoint_cidr
+
+  - title: "Networking - PreProd Environment VCN"
+    visible: true  
+    variables:
+      - preprod_vcn_cidr
+      - preprod_web_subnet_cidr
+      - preprod_app_subnet_cidr
+      - preprod_db_subnet_cidr
+      - preprod_infra_subnet_cidr
+
+  - title: "Networking - Prod Environment VCN"
+    visible: true  
+    variables:
+      - prod_vcn_cidr
+      - prod_web_subnet_cidr
+      - prod_app_subnet_cidr
+      - prod_db_subnet_cidr
+      - prod_infra_subnet_cidr
+
+  - title: "Region"
+    visible: false
     variables:
       - region
 
   - title: "Input Files"
-    visible: true
+    visible: false
     variables: 
       - configuration_source
       - oci_configuration_bucket
@@ -40,6 +86,7 @@ variableGroups:
       - url_dependency_source_github_dependency_files
 
   - title: "Output Files"
+    visible: false  
     variables:
       - save_output
       - output_format
@@ -63,7 +110,7 @@ variables:
   region:
     type: oci:identity:region:name
     title: "Region"
-    description: "The region for deployment of regional resources. IAM resources (global) are always transparently deployed in the tenancy home region."
+    description: "The region for deployment of regional resources. IAM cross-region resources are transparently deployed through the tenancy home region. Once they have been deployed, they do not need to be redeployed when provisioning resources in another region."
     required: true
 
   configuration_source:
@@ -358,6 +405,254 @@ variables:
 
   private_key_password:
     type: password
+
+  # New
+  operation_type:
+    type: enum
+    title: "Standard Day 2 Task"
+    description: "Select a validated provisioning task. For custom requirements or tasks not yet available here, use rms-facade."
+    required: true
+    enum:
+      - "New Project"
+      - "New OKE on Platform"
+      - "Landing Zone Regional Expansion"
+
+  workflow_step:
+    type: enum
+    title: "Deployment Step"
+    description: "Run the required step for the selected provisioning task."
+    required: true
+    enum:
+      - "Step 1"
+      - "Step 2"
+    visible:
+      eq:
+        - operation_type
+        - "Landing Zone Regional Expansion"
+
+  project_name:
+    type: string
+    title: "Project Name"
+    description: "Lowercase project identifier used in resource names. Example: proj1"
+    required: true
+    default: "proj1"
+    visible:
+      eq:
+        - operation_type
+        - "New Project"
+
+  project_display_name:
+    type: string
+    title: "Project Display Name"
+    description: "Human-readable project name inserted into descriptions of the resources created for this project. Example: Project 1"
+    required: true
+    default: "Project 1"
+    visible:
+      eq:
+        - operation_type
+        - "New Project"
+
+  deploy_cross_region_resources:
+    type: boolean
+    title: "Deploy Cross-Region Resources"
+    description: "IAM cross-region resources are transparently deployed through the tenancy home region. Once they have been deployed, they do not need to be redeployed when provisioning resources in another region."
+    default: true
+    visible:
+      eq:
+        - operation_type
+        - "New Project"
+        
+  network_hub_model:
+    type: enum
+    title: "Network Hub Model"
+    description: "Select the approved network hub model to deploy in the target region."
+    required: true
+    enum:
+      - "Hub E"
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion"        
+
+  hub_vcn_cidr:
+    type: string
+    title: "Hub VCN CIDR"
+    description: "CIDR block for the Hub VCN."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+        - eq
+          - workflow_step
+          - 
+
+  hub_lb_subnet_cidr:
+    type: string
+    title: "Hub Load Balancer Subnet CIDR"
+    description: "CIDR block for the Hub load balancer subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  hub_mgmt_subnet_cidr:
+    type: string
+    title: "Hub Management Subnet CIDR"
+    description: "CIDR block for the Hub management subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  hub_monitoring_subnet_cidr:
+    type: string
+    title: "Hub Monitoring Subnet CIDR"
+    description: "CIDR block for the Hub monitoring subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  hub_dns_subnet_cidr:
+    type: string
+    title: "Hub DNS Subnet CIDR"
+    description: "CIDR block for the Hub DNS subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion"
+
+  bastion_private_endpoint_cidr:
+    type: string
+    title: "Bastion Private Endpoint CIDR"
+    description: "CIDR block for the Bastion service private endpoint allowed to access the Hub management subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion"         
+
+  preprod_vcn_cidr:
+    type: string
+    title: "PreProduction VCN CIDR"
+    description: "CIDR block for the pre-production project VCN."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  preprod_web_subnet_cidr:
+    type: string
+    title: "PreProduction Web Subnet CIDR"
+    description: "CIDR block for the pre-production web subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  preprod_app_subnet_cidr:
+    type: string
+    title: "PreProduction App Subnet CIDR"
+    description: "CIDR block for the pre-production application subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  preprod_db_subnet_cidr:
+    type: string
+    title: "PreProduction DB Subnet CIDR"
+    description: "CIDR block for the pre-production database subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  preprod_infra_subnet_cidr:
+    type: string
+    title: "PreProduction Infrastructure Subnet CIDR"
+    description: "CIDR block for the pre-production infrastructure subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  prod_vcn_cidr:
+    type: string
+    title: "Production VCN CIDR"
+    description: "CIDR block for the production project VCN."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  prod_web_subnet_cidr:
+    type: string
+    title: "Production Web Subnet CIDR"
+    description: "CIDR block for the production web subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  prod_app_subnet_cidr:
+    type: string
+    title: "Production App Subnet CIDR"
+    description: "CIDR block for the production application subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  prod_db_subnet_cidr:
+    type: string
+    title: "Production DB Subnet CIDR"
+    description: "CIDR block for the production database subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
+
+  prod_infra_subnet_cidr:
+    type: string
+    title: "Production Infrastructure Subnet CIDR"
+    description: "CIDR block for the production infrastructure subnet."
+    required: true
+    visible:
+      and:
+        - eq:
+          - operation_type
+          - "Landing Zone Regional Expansion" 
 
 outputs:
   region:
