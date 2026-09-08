@@ -5,7 +5,7 @@
 module "oci_lz_network" {
   depends_on              = [module.oci_lz_zpr] # network_configuration may have ZPR attributes that must exist up front.
   count                   = var.network_configuration != null ? 1 : 0
-  source                  = "git::https://github.com/oci-landing-zones/terraform-oci-modules-networking.git?ref=v0.8.3"
+  source                  = "git::https://github.com/TheKoguryo/terraform-oci-modules-networking.git?ref=94-fixes"
   network_configuration   = var.network_configuration
   compartments_dependency = local.compartments_dependency
   network_dependency      = local.ext_dep_network_map

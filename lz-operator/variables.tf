@@ -244,6 +244,28 @@ variable "prod_infra_subnet_cidr" {
   default = "10.1.67.0/24"
 }
 
+# OKE platform
+variable "prod_oke_vcn_cidr" {
+  type    = string
+  default = "10.0.80.0/20"
+}
+variable "prod_oke_pods_subnet_cidr" {
+  type    = string
+  default = "10.0.80.0/21"
+}
+variable "prod_oke_workers_subnet_cidr" {
+  type    = string
+  default = "10.0.88.0/23"
+}
+variable "prod_oke_internal_lb_subnet_cidr" {
+  type    = string
+  default = "10.0.90.0/26"
+}
+variable "prod_oke_control_plane_subnet_cidr" {
+  type    = string
+  default = "10.0.90.64/29"
+}
+
 # PreProd
 variable "preprod_vcn_cidr" {
   type    = string

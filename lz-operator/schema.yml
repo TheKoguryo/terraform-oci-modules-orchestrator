@@ -18,10 +18,14 @@ variableGroups:
       - operation_type
       - workflow_step
     
+  - title: "Deployment Scope"
+    visible: true
+    variables:
+      - deploy_cross_region_resources
+
   - title: "New Project"
     visible: true
     variables:
-      - deploy_cross_region_resources 
       - project_name
       - project_display_name
 
@@ -57,6 +61,15 @@ variableGroups:
       - prod_app_subnet_cidr
       - prod_db_subnet_cidr
       - prod_infra_subnet_cidr
+     
+  - title: "Networking - Prod OKE"
+    visible: true
+    variables:
+      - prod_oke_vcn_cidr
+      - prod_oke_pods_subnet_cidr
+      - prod_oke_workers_subnet_cidr
+      - prod_oke_internal_lb_subnet_cidr
+      - prod_oke_control_plane_subnet_cidr
 
   - title: "Region"
     visible: false
@@ -458,9 +471,13 @@ variables:
     description: "IAM cross-region resources are transparently deployed through the tenancy home region. Once they have been deployed, they do not need to be redeployed when provisioning resources in another region."
     default: true
     visible:
-      eq:
-        - operation_type
-        - "New Project"
+      or:
+        - eq:
+          - operation_type
+          - "New Project"
+        - eq:
+          - operation_type
+          - "New OKE on Platform"          
         
   network_hub_model:
     type: enum
@@ -653,6 +670,56 @@ variables:
         - eq:
           - operation_type
           - "Landing Zone Regional Expansion" 
+
+  prod_oke_vcn_cidr:
+    type: string
+    title: "Production OKE VCN CIDR"
+    description: "CIDR block for the production OKE VCN."
+    required: true
+    visible:
+      eq:
+        - operation_type
+        - "New OKE on Platform"
+
+  prod_oke_pods_subnet_cidr:
+    type: string
+    title: "Production OKE Pods Subnet CIDR"
+    description: "CIDR block for the production OKE pods subnet."
+    required: true
+    visible:
+      eq:
+        - operation_type
+        - "New OKE on Platform"
+
+  prod_oke_workers_subnet_cidr:
+    type: string
+    title: "Production OKE Workers Subnet CIDR"
+    description: "CIDR block for the production OKE worker nodes subnet."
+    required: true
+    visible:
+      eq:
+        - operation_type
+        - "New OKE on Platform"
+
+  prod_oke_internal_lb_subnet_cidr:
+    type: string
+    title: "Production OKE Internal Load Balancer Subnet CIDR"
+    description: "CIDR block for the production OKE internal load balancer subnet."
+    required: true
+    visible:
+      eq:
+        - operation_type
+        - "New OKE on Platform"
+
+  prod_oke_control_plane_subnet_cidr:
+    type: string
+    title: "Production OKE Control Plane Subnet CIDR"
+    description: "CIDR block for the production OKE control plane subnet."
+    required: true
+    visible:
+      eq:
+        - operation_type
+        - "New OKE on Platform"
 
 outputs:
   region:

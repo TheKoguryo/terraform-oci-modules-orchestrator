@@ -33,9 +33,89 @@ locals {
 
   all_configuration_documents = concat(
     [for idx, object in data.oci_objectstorage_object.configurations : {
-      source    = local.oci_configuration_objects[idx]
-      extension = lower(reverse(split(".", local.oci_configuration_objects[idx]))[0])
-      content   = object.content
+      source      = local.oci_configuration_objects[idx]
+      extension   = lower(reverse(split(".", local.oci_configuration_objects[idx]))[0])
+      raw_content = object.content
+      content = replace(
+        replace(
+          replace(
+            replace(
+              replace(
+                replace(
+                  replace(
+                    replace(
+                      replace(
+                        replace(
+                          replace(
+                            replace(
+                              replace(
+                                replace(
+                                  replace(
+                                    replace(
+                                      replace(
+                                        replace(
+                                          replace(
+                                            replace(
+                                              replace(
+                                                replace(
+                                                  replace(
+                                                    replace(
+                                                      replace(
+                                                        replace(
+                                                          replace(object.content, "$${region}", var.region),
+                                                          "$${region_short_name}", local.region_short_name
+                                                        ),
+                                                        "$${upper(region_short_name)}", upper(local.region_short_name)
+                                                      ),
+                                                      "$${project_name}", var.project_name
+                                                    ),
+                                                    "$${upper(project_name)}", upper(var.project_name)
+                                                  ),
+                                                  "$${project_display_name}", var.project_display_name
+                                                ),
+                                                "$${hub_vcn_cidr}", var.hub_vcn_cidr
+                                              ),
+                                              "$${hub_lb_subnet_cidr}", var.hub_lb_subnet_cidr
+                                            ),
+                                            "$${hub_mgmt_subnet_cidr}", var.hub_mgmt_subnet_cidr
+                                          ),
+                                          "$${hub_monitoring_subnet_cidr}", var.hub_monitoring_subnet_cidr
+                                        ),
+                                        "$${hub_dns_subnet_cidr}", var.hub_dns_subnet_cidr
+                                      ),
+                                      "$${bastion_private_endpoint_cidr}", var.bastion_private_endpoint_cidr
+                                    ),
+                                    "$${prod_vcn_cidr}", var.prod_vcn_cidr
+                                  ),
+                                  "$${prod_web_subnet_cidr}", var.prod_web_subnet_cidr
+                                ),
+                                "$${prod_app_subnet_cidr}", var.prod_app_subnet_cidr
+                              ),
+                              "$${prod_db_subnet_cidr}", var.prod_db_subnet_cidr
+                            ),
+                            "$${prod_infra_subnet_cidr}", var.prod_infra_subnet_cidr
+                          ),
+                          "$${preprod_vcn_cidr}", var.preprod_vcn_cidr
+                        ),
+                        "$${preprod_web_subnet_cidr}", var.preprod_web_subnet_cidr
+                      ),
+                      "$${preprod_app_subnet_cidr}", var.preprod_app_subnet_cidr
+                    ),
+                    "$${preprod_db_subnet_cidr}", var.preprod_db_subnet_cidr
+                  ),
+                  "$${preprod_infra_subnet_cidr}", var.preprod_infra_subnet_cidr
+                ),
+                "$${prod_oke_vcn_cidr}", var.prod_oke_vcn_cidr
+              ),
+              "$${prod_oke_pods_subnet_cidr}", var.prod_oke_pods_subnet_cidr
+            ),
+            "$${prod_oke_workers_subnet_cidr}", var.prod_oke_workers_subnet_cidr
+          ),
+          "$${prod_oke_internal_lb_subnet_cidr}", var.prod_oke_internal_lb_subnet_cidr
+        ),
+        "$${prod_oke_control_plane_subnet_cidr}", var.prod_oke_control_plane_subnet_cidr
+      )
+
     }],
     [for idx, file in data.github_repository_file.configurations : {
       source    = var.github_configuration_files[idx]
@@ -64,72 +144,6 @@ locals {
     #      project_name         = var.project_name
     #      project_display_name = var.project_display_name
     #    })) :
-    endswith(config.source, ".json.tftpl") ? jsondecode(
-      replace(
-        replace(
-          replace(
-            replace(
-              replace(
-                replace(
-                  replace(
-                    replace(
-                      replace(
-                        replace(
-                          replace(
-                            replace(
-                              replace(
-                                replace(
-                                  replace(
-                                    replace(
-                                      replace(
-                                        replace(
-                                          replace(
-                                            replace(
-                                              replace(
-                                                replace(config.content, "$${region}", var.region),
-                                                "$${region_short_name}", local.region_short_name
-                                              ),
-                                              "$${upper(region_short_name)}", upper(local.region_short_name)
-                                            ),
-                                            "$${project_name}", var.project_name
-                                          ),
-                                          "$${upper(project_name)}", upper(var.project_name)
-                                        ),
-                                        "$${project_display_name}", var.project_display_name
-                                      ),
-                                      "$${hub_vcn_cidr}", var.hub_vcn_cidr
-                                    ),
-                                    "$${hub_lb_subnet_cidr}", var.hub_lb_subnet_cidr
-                                  ),
-                                  "$${hub_mgmt_subnet_cidr}", var.hub_mgmt_subnet_cidr
-                                ),
-                                "$${hub_monitoring_subnet_cidr}", var.hub_monitoring_subnet_cidr
-                              ),
-                              "$${hub_dns_subnet_cidr}", var.hub_dns_subnet_cidr
-                            ),
-                            "$${bastion_private_endpoint_cidr}", var.bastion_private_endpoint_cidr
-                          ),
-                          "$${prod_vcn_cidr}", var.prod_vcn_cidr
-                        ),
-                        "$${prod_web_subnet_cidr}", var.prod_web_subnet_cidr
-                      ),
-                      "$${prod_app_subnet_cidr}", var.prod_app_subnet_cidr
-                    ),
-                    "$${prod_db_subnet_cidr}", var.prod_db_subnet_cidr
-                  ),
-                  "$${prod_infra_subnet_cidr}", var.prod_infra_subnet_cidr
-                ),
-                "$${preprod_vcn_cidr}", var.preprod_vcn_cidr
-              ),
-              "$${preprod_web_subnet_cidr}", var.preprod_web_subnet_cidr
-            ),
-            "$${preprod_app_subnet_cidr}", var.preprod_app_subnet_cidr
-          ),
-          "$${preprod_db_subnet_cidr}", var.preprod_db_subnet_cidr
-        ),
-        "$${preprod_infra_subnet_cidr}", var.preprod_infra_subnet_cidr
-      )
-    ) :
     try(jsondecode(config.content), yamldecode(config.content))
   ]
 

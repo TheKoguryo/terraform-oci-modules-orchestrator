@@ -708,9 +708,9 @@ output "oci_dependency_objects" {
   value = local.oci_dependency_objects
 }
 
-#output "all_input_configs" {
-#  value = local.all_input_configs
-#}
+output "all_input_configs" {
+  value = local.all_input_configs
+}
 
 output "oci_object_prefix" {
   value = local.oci_object_prefix
@@ -724,10 +724,26 @@ output "selected_operation_key" {
   value = local.selected_operation_key
 }
 
-output "all_dependencies_keys" {
-  value = local.all_dependencies_keys
+#output "all_dependencies_keys" {
+#  value = local.all_dependencies_keys
+#}
+
+#output "all_dependencies_map" {
+#  value = local.all_dependencies_map
+#}
+
+output "region_short_name" {
+  value = local.region_short_name
 }
 
-output "all_dependencies_map" {
-  value = local.all_dependencies_map
-}
+#output raw_content {
+#  value = local.all_configuration_documents.raw_content
+#}
+#
+#output content {
+#  value = local.all_configuration_documents.content
+#}
+
+#output "network_dependency" {
+#  value = local.network_dependency["network_resources"]["drg_route_tables"]["DRGRT-KIX-LZ-SPOKES-KEY"].id
+#}

@@ -34,8 +34,12 @@ locals {
       "blueprints/one-oe/regional/oneoe_observability_cis1_regional.json"
     ]
     "New OKE on Platform" = [
-      "blueprints/one-oe/oke/oneoe_iam_project.json",
-      "blueprints/one-oe/oke/oneoe_network_hub_e_project.json"
+      "workload-extensions/oke/cross-region/oke_identity.json",
+      "workload-extensions/oke/cross-region/oke_governance.json",
+      "workload-extensions/oke/regional/oke_network.json.tftpl"
+    ]
+    "New OKE on Platform:Regional" = [
+      "workload-extensions/oke/regional/oke_network.json.tftpl"
     ]    
   }, local.selected_operation_key, [])
 
@@ -58,18 +62,23 @@ locals {
       "runtime/one-oe/${local.home_region}/output/compartments_output.json"
     ]
     "New OKE on Platform" = [
-      "blueprints/one-oe/oke/oneoe_iam_project.json",
-      "blueprints/one-oe/oke/oneoe_network_hub_e_project.json"
+      "runtime/one-oe/${local.home_region}/output/compartments_output.json",
+      "runtime/one-oe/${local.region}/output/network_output.json"
+    ]
+    "New OKE on Platform:Regional" = [
+      "runtime/one-oe/${local.home_region}/output/compartments_output.json",
+      "runtime/one-oe/${local.region}/output/network_output.json"
     ]    
   }, local.selected_operation_key, [])
 
   oci_object_prefix = lookup({
     "New Project"                     = "runtime/project/${var.project_name}/${local.region}/output"
     "Landing Zone Regional Expansion" = "runtime/one-oe/${local.region}/output"
-    "New OKE on Platform"             = "runtime/one-oe/ap-osaka-1/output"
+    "New OKE on Platform"             = "runtime/platform/oke/${local.region}/output"
   }, var.operation_type, [])
 
   oci_object_prefix_for_cross_region = lookup({
     "New Project"                     = "runtime/project/${var.project_name}/${local.home_region}/output"
+    "New OKE on Platform"             = "runtime/platform/oke/${local.home_region}/output"
   }, var.operation_type, [])    
 }
