@@ -1,0 +1,873 @@
+{
+    "network_configuration": {
+        "default_compartment_id"                                       : "CMP-LZ-NETWORK-KEY",
+        "default_enable_cis_checks"                                    : false,
+
+        "network_configuration_categories": {
+            "0-shared": {
+                "category_compartment_id"                              : "CMP-LZ-NETWORK-KEY",
+
+                "vcns": {
+                    "VCN-KIX-LZ-HUB-KEY": {
+                        "display_name"                                 : "vcn-kix-lz-hub",
+                        "cidr_blocks"                                  : ["10.0.0.0/21"],
+                        "dns_label"                                    : "vcnkixlzhub",
+                        "block_nat_traffic"                            : false,
+                        "is_attach_drg"                                : false,
+                        "is_create_igw"                                : false,
+                        "is_ipv6enabled"                               : false,
+                        "is_oracle_gua_allocation_enabled"             : false,
+
+                        "subnets": {
+                            "SN-KIX-LZ-HUB-LB-KEY": {
+                                "display_name"                         : "sn-kix-lz-hub-lb",
+                                "cidr_block"                           : "10.0.0.0/24",
+                                "dns_label"                            : "snkixhublb",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : false,
+                                "prohibit_public_ip_on_vnic"           : false,
+                                "route_table_key"                      : "RT-KIX-LZ-HUB-LB-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-HUB-LB-KEY"]
+                            },
+
+                            "SN-KIX-LZ-HUB-MGMT-KEY": {
+                                "display_name"                         : "sn-kix-lz-hub-mgmt",
+                                "cidr_block"                           : "10.0.1.0/24",
+                                "dns_label"                            : "snkixhubmgmt",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-HUB-MGMT-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-HUB-MGMT-KEY"]
+                            },
+
+                            "SN-KIX-LZ-HUB-MON-KEY": {
+                                "display_name"                         : "sn-kix-lz-hub-mon",
+                                "cidr_block"                           : "10.0.2.0/24",
+                                "dns_label"                            : "snkixhubmon",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-HUB-MGMT-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-HUB-MGMT-KEY"]
+                            },
+
+                            "SN-KIX-LZ-HUB-DNS-KEY": {
+                                "display_name"                         : "sn-kix-lz-hub-dns",
+                                "cidr_block"                           : "10.0.3.0/24",
+                                "dns_label"                            : "snkixhubdns",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-HUB-MGMT-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-HUB-MGMT-KEY"]
+                            }
+                        },
+
+                        "route_tables": {
+                            "RT-KIX-LZ-HUB-LB-KEY": {
+                                "display_name"                         : "rt-kix-lz-hub-lb",
+
+                                "route_rules": {
+                                    "rr-kix-internet": {
+                                        "description"                  : "Route to the Internet through Internet GW",
+                                        "destination"                  : "0.0.0.0/0",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "IGW-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-prod-projects": {
+                                        "description"                  : "Route to VCN Prod Projects through DRG",
+                                        "destination"                  : "10.0.64.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-preprod-projects": {
+                                        "description"                  : "Route to VCN PreProd Projects through DRG",
+                                        "destination"                  : "10.0.128.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    }
+                                }
+                            },
+
+                            "RT-KIX-LZ-HUB-MGMT-KEY": {
+                                "display_name"                         : "rt-kix-lz-hub-mgmt",
+
+                                "route_rules": {
+                                    "rr-kix-natgw": {
+                                        "description"                  : "Route to Internet through NAT GW",
+                                        "destination"                  : "0.0.0.0/0",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "NGW-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-prod-projects": {
+                                        "description"                  : "Route to VCN Prod Projects through DRG",
+                                        "destination"                  : "10.0.64.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-preprod-projects": {
+                                        "description"                  : "Route to VCN PreProd Projects through DRG",
+                                        "destination"                  : "10.0.128.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-sgw": {
+                                        "description"                  : "Route to Oracle Services Network through Service GW",
+                                        "destination"                  : "all-services",
+                                        "destination_type"             : "SERVICE_CIDR_BLOCK",
+                                        "network_entity_key"           : "SGW-KIX-LZ-HUB-KEY"
+                                    }
+                                }
+                            }
+                        },
+
+                        "default_security_list": {
+                            "ingress_rules"                            : [],
+                            "egress_rules"                             : []
+                        },
+
+                        "security_lists": {
+                            "SL-KIX-LZ-HUB-LB-KEY": {
+                                "display_name"                         : "sl-kix-lz-hub-lb",
+                                "egress_rules"                         : [],
+
+                                "ingress_rules": [
+                                    {
+                                        "description"                  : "ICMP type 3 code 4",
+                                        "src"                          : "0.0.0.0/0",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "icmp_code"                    : 4,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "ICMP type 3",
+                                        "src"                          : "10.0.0.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "Allow inbound ICMP type 8 (Echo)",
+                                        "src"                          : "10.0.0.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 8,
+                                        "icmp_code"                    : 0,
+                                        "stateless"                    : false
+                                    }
+                                ]
+                            },
+
+                            "SL-KIX-LZ-HUB-MGMT-KEY": {
+                                "display_name"                         : "sl-kix-lz-hub-mgmt",
+
+                                "ingress_rules": [
+                                    {
+                                        "description"                  : "ICMP type 3 code 4",
+                                        "src"                          : "0.0.0.0/0",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "icmp_code"                    : 4,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "ICMP type 3",
+                                        "src"                          : "10.0.0.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "Allow inbound ICMP type 8 (Echo)",
+                                        "src"                          : "10.0.0.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 8,
+                                        "icmp_code"                    : 0,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "EXAMPLE: Allow inbound traffic from the Bastion Service private endpoint IP address",
+                                        "src"                          : "10.0.1.123/32",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 22,
+                                        "dst_port_max"                 : 22,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                ],
+
+                                "egress_rules": [
+                                    {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over all protocols",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ALL",
+                                        "stateless"                    : false
+                                    }
+                                ]
+                            }
+                        },
+
+                        "network_security_groups": {
+                            "NSG-KIX-LZ-HUB-LB-KEY": {
+                                "display_name"                         : "nsg-kix-lz-hub-lb",
+
+                                "ingress_rules": {
+                                    "http_80": {
+                                        "description"                  : "Allow inbound traffic from 0.0.0.0/0 over HTTP",
+                                        "src"                          : "0.0.0.0/0",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 80,
+                                        "dst_port_max"                 : 80,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "https_443": {
+                                        "description"                  : "Allow inbound traffic from 0.0.0.0/0 over HTTPS",
+                                        "src"                          : "0.0.0.0/0",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 443,
+                                        "dst_port_max"                 : 443,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            }
+                        },
+
+                        "vcn_specific_gateways": {
+                            "internet_gateways": {
+                                "IGW-KIX-LZ-HUB-KEY": {
+                                    "display_name"                     : "igw-kix-lz-hub"
+                                }
+                            },
+
+                            "nat_gateways": {
+                                "NGW-KIX-LZ-HUB-KEY": {
+                                    "display_name"                     : "ngw-kix-lz-hub"
+                                }
+                            },
+
+                            "service_gateways": {
+                                "SGW-KIX-LZ-HUB-KEY": {
+                                    "display_name"                     : "sgw-kix-lz-hub",
+                                    "services"                         : "all-services"
+                                }
+                            }
+                        }
+                    }
+                },
+
+                "non_vcn_specific_gateways": {
+                    "dynamic_routing_gateways": {
+                        "DRG-KIX-LZ-HUB-KEY": {
+                            "display_name"                             : "drg-kix-lz-hub",
+
+                            "drg_attachments": {
+                                "DRGATT-KIX-LZ-HUB-VCN-KEY": {
+                                    "display_name"                     : "drgatt-kix-lz-hub",
+                                    "drg_route_table_key"              : "DRGRT-KIX-LZ-HUB-KEY",
+
+                                    "network_details": {
+                                        "type"                         : "VCN",
+                                        "attached_resource_key"        : "VCN-KIX-LZ-HUB-KEY"
+                                    }
+                                },
+
+                                "DRGATT-KIX-LZ-PROD-PROJ-KEY": {
+                                    "display_name"                     : "drgatt-kix-lz-prod-proj",
+                                    "drg_route_table_key"              : "DRGRT-KIX-LZ-SPOKES-KEY",
+
+                                    "network_details": {
+                                        "type"                         : "VCN",
+                                        "attached_resource_key"        : "VCN-KIX-LZ-PROD-PROJECTS-KEY"
+                                    }
+                                },
+
+                                "DRGATT-KIX-LZ-PREPROD-PROJ-KEY": {
+                                    "display_name"                     : "drgatt-kix-lz-preprod-proj",
+                                    "drg_route_table_key"              : "DRGRT-KIX-LZ-SPOKES-KEY",
+
+                                    "network_details": {
+                                        "type"                         : "VCN",
+                                        "attached_resource_key"        : "VCN-KIX-LZ-PREPROD-PROJECTS-KEY"
+                                    }
+                                }
+                            },
+
+                            "drg_route_distributions": {
+                                "DRGRD-KIX-LZ-HUB-KEY": {
+                                    "display_name"                     : "drgrd-kix-lz-hub",
+                                    "distribution_type"                : "IMPORT",
+
+                                    "statements": {
+                                        "ROUTE-TO-VCN-PROD-KEY": {
+                                            "action"                   : "ACCEPT",
+                                            "priority"                 : 10,
+
+                                            "match_criteria": {
+                                                "match_type"           : "DRG_ATTACHMENT_ID",
+                                                "attachment_type"      : "VCN",
+                                                "drg_attachment_key"   : "DRGATT-KIX-LZ-PROD-PROJ-KEY"
+                                            }
+                                        },
+
+                                        "ROUTE-TO-VCN-PREPROD-KEY": {
+                                            "action"                   : "ACCEPT",
+                                            "priority"                 : 20,
+
+                                            "match_criteria": {
+                                                "match_type"           : "DRG_ATTACHMENT_ID",
+                                                "attachment_type"      : "VCN",
+                                                "drg_attachment_key"   : "DRGATT-KIX-LZ-PREPROD-PROJ-KEY"
+                                            }
+                                        }
+                                    }
+                                },
+
+                                "DRGRD-KIX-LZ-SPOKE-KEY": {
+                                    "display_name"                     : "drgrd-kix-lz-spoke",
+                                    "distribution_type"                : "IMPORT",
+
+                                    "statements": {
+                                        "ROUTE-TO-VCN-LZ-HUB-KEY": {
+                                            "action"                   : "ACCEPT",
+                                            "priority"                 : 10,
+
+                                            "match_criteria": {
+                                                "match_type"           : "DRG_ATTACHMENT_ID",
+                                                "attachment_type"      : "VCN",
+                                                "drg_attachment_key"   : "DRGATT-KIX-LZ-HUB-VCN-KEY"
+                                            }
+                                        },
+
+                                        "ROUTE-TO-VCN-PROD-S-KEY": {
+                                            "action"                   : "ACCEPT",
+                                            "priority"                 : 20,
+
+                                            "match_criteria": {
+                                                "match_type"           : "DRG_ATTACHMENT_ID",
+                                                "attachment_type"      : "VCN",
+                                                "drg_attachment_key"   : "DRGATT-KIX-LZ-PROD-PROJ-KEY"
+                                            }
+                                        },
+
+                                        "ROUTE-TO-VCN-PREPROD-S-KEY": {
+                                            "action"                   : "ACCEPT",
+                                            "priority"                 : 30,
+
+                                            "match_criteria": {
+                                                "match_type"           : "DRG_ATTACHMENT_ID",
+                                                "attachment_type"      : "VCN",
+                                                "drg_attachment_key"   : "DRGATT-KIX-LZ-PREPROD-PROJ-KEY"
+                                            }
+                                        }
+                                    }
+                                }
+                            },
+
+                            "drg_route_tables": {
+                                "DRGRT-KIX-LZ-HUB-KEY": {
+                                    "display_name"                     : "drgrt-kix-lz-hub",
+                                    "import_drg_route_distribution_key": "DRGRD-KIX-LZ-HUB-KEY",
+                                    "is_ecmp_enabled"                  : false,
+                                    "route_rules"                      : {}
+                                },
+
+                                "DRGRT-KIX-LZ-SPOKES-KEY": {
+                                    "display_name"                     : "drgrt-kix-lz-spokes",
+                                    "import_drg_route_distribution_key": "DRGRD-KIX-LZ-SPOKE-KEY",
+                                    "is_ecmp_enabled"                  : false,
+                                    "route_rules"                      : {}
+                                }
+                            }
+                        }
+                    },
+
+                    "l7_load_balancers": {
+                        "LB-KIX-LZ-PROD-01-KEY": {
+                            "display_name"                             : "lb-kix-lz-prod-01",
+                            "ip_mode"                                  : "IPV4",
+                            "is_private"                               : false,
+                            "network_security_group_keys"              : ["NSG-KIX-LZ-HUB-LB-KEY"],
+                            "shape"                                    : "flexible",
+                            "subnet_ids"                               : [],
+                            "subnet_keys"                              : ["SN-KIX-LZ-HUB-LB-KEY"],
+
+                            "shape_details": {
+                                "maximum_bandwidth_in_mbps"            : 10,
+                                "minimum_bandwidth_in_mbps"            : 10
+                            },
+
+                            "listeners": {
+                                "LBLSNR-KIX-LZ-PROD-01-KEY": {
+                                    "name"                             : "lblsnr-kix-lz-prod-01",
+                                    "port"                             : "80",
+                                    "protocol"                         : "HTTP",
+                                    "default_backend_set_key"          : "LBBKST-KIX-LZ-PROD-01-KEY",
+                                    "routing_policy_key"               : "LBRT-KIX-LZ-PROD-01-KEY",
+
+                                    "connection_configuration": {
+                                        "idle_timeout_in_seconds"      : 1200
+                                    }
+                                }
+                            },
+
+                            "backend_sets": {
+                                "LBBKST-KIX-LZ-PROD-01-KEY": {
+                                    "name"                             : "lbbkst-kix-lz-prod-01",
+                                    "policy"                           : "ROUND_ROBIN",
+
+                                    "backends": {
+                                        "LBBE-KIX-LZ-PROD-01-KEY": {
+                                            "ip_address"               : "10.0.64.10",
+                                            "port"                     : 80
+                                        }
+                                    },
+
+                                    "health_checker": {
+                                        "interval_ms"                  : 10000,
+                                        "is_force_plain_text"          : true,
+                                        "port"                         : 80,
+                                        "protocol"                     : "HTTP",
+                                        "retries"                      : 3,
+                                        "return_code"                  : 200,
+                                        "timeout_in_millis"            : 3000,
+                                        "url_path"                     : "/testapp1/"
+                                    }
+                                },
+
+                                "LBBKST-KIX-LZ-PROD-02-KEY": {
+                                    "name"                             : "lbbkst-kix-lz-prod-02",
+                                    "policy"                           : "ROUND_ROBIN",
+
+                                    "backends": {
+                                        "LBBE-KIX-LZ-PROD-02-KEY": {
+                                            "ip_address"               : "10.0.64.20",
+                                            "port"                     : 80
+                                        }
+                                    },
+
+                                    "health_checker": {
+                                        "interval_ms"                  : 10000,
+                                        "is_force_plain_text"          : true,
+                                        "port"                         : 80,
+                                        "protocol"                     : "HTTP",
+                                        "retries"                      : 3,
+                                        "return_code"                  : 200,
+                                        "timeout_in_millis"            : 3000,
+                                        "url_path"                     : "/testapp2/"
+                                    }
+                                }
+                            },
+
+                            "routing_policies": {
+                                "LBRT-KIX-LZ-PROD-01-KEY": {
+                                    "name"                             : "lbrt_fra_lz_prod_01",
+                                    "condition_language_version"       : "V1",
+
+                                    "rules": {
+                                        "lbrouterule_testapp1": {
+                                            "name"                     : "testapp1",
+                                            "condition"                : "all(http.request.url.path sw (i '/testapp1/'))",
+
+                                            "actions": {
+                                                "action-1": {
+                                                    "name"             : "FORWARD_TO_BACKENDSET",
+                                                    "backend_set_key"  : "LBBKST-KIX-LZ-PROD-01-KEY"
+                                                }
+                                            }
+                                        },
+
+                                        "lbrouterule_testapp2": {
+                                            "name"                     : "testapp2",
+                                            "condition"                : "all(http.request.url.path sw (i '/testapp2/'))",
+
+                                            "actions": {
+                                                "action-2": {
+                                                    "name"             : "FORWARD_TO_BACKENDSET",
+                                                    "backend_set_key"  : "LBBKST-KIX-LZ-PROD-02-KEY"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+
+            "1-prod": {
+                "category_compartment_id"                              : "CMP-LZ-PROD-NETWORK-KEY",
+
+                "vcns": {
+                    "VCN-KIX-LZ-PROD-PROJECTS-KEY": {
+                        "display_name"                                 : "vcn-kix-lz-prod-projects",
+                        "cidr_blocks"                                  : ["10.0.64.0/21"],
+                        "dns_label"                                    : "vcnkixlzpproj",
+                        "block_nat_traffic"                            : false,
+                        "is_attach_drg"                                : false,
+                        "is_create_igw"                                : false,
+                        "is_ipv6enabled"                               : false,
+                        "is_oracle_gua_allocation_enabled"             : false,
+
+                        "subnets": {
+                            "SN-KIX-LZ-PROD-WEB-KEY": {
+                                "display_name"                         : "sn-kix-lz-prod-web",
+                                "cidr_block"                           : "10.0.64.0/24",
+                                "dns_label"                            : "snkixlzpweb",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PROD-PROJ-GENERIC-KEY"]
+                            },
+
+                            "SN-KIX-LZ-PROD-APP-KEY": {
+                                "display_name"                         : "sn-kix-lz-prod-app",
+                                "cidr_block"                           : "10.0.65.0/24",
+                                "dns_label"                            : "snkixlzpapp",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PROD-PROJ-GENERIC-KEY"]
+                            },
+
+                            "SN-KIX-LZ-PROD-DB-KEY": {
+                                "display_name"                         : "sn-kix-lz-prod-db",
+                                "cidr_block"                           : "10.0.66.0/24",
+                                "dns_label"                            : "snkixlzpdb",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PROD-PROJ-GENERIC-KEY"]
+                            },
+
+                            "SN-KIX-LZ-PROD-INFRA-KEY": {
+                                "display_name"                         : "sn-kix-lz-prod-infra",
+                                "cidr_block"                           : "10.0.67.0/24",
+                                "dns_label"                            : "snkixlzpinfra",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PROD-PROJ-GENERIC-KEY"]
+                            }
+                        },
+
+                        "route_tables": {
+                            "RT-KIX-LZ-PROD-PROJ-GENERIC-KEY": {
+                                "display_name"                         : "rt-kix-lz-prod-proj-generic",
+
+                                "route_rules": {
+                                    "rr-kix-natgw": {
+                                        "description"                  : "Route to the Internet through NAT GW",
+                                        "destination"                  : "0.0.0.0/0",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "NGW-KIX-LZ-PROD-PROJ-KEY"
+                                    },
+
+                                    "rr-kix-hub": {
+                                        "description"                  : "Route to the Hub VCN through DRG",
+                                        "destination"                  : "10.0.0.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-preprod-projects": {
+                                        "description"                  : "Route to the VCN PreProd Projects through DRG",
+                                        "destination"                  : "10.0.128.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-sgw": {
+                                        "description"                  : "Route to Oracle Services Network through Service GW",
+                                        "destination"                  : "all-services",
+                                        "destination_type"             : "SERVICE_CIDR_BLOCK",
+                                        "network_entity_key"           : "SGW-KIX-LZ-PROD-PROJ-KEY"
+                                    }
+                                }
+                            }
+                        },
+
+                        "default_security_list": {
+                            "ingress_rules"                            : [],
+                            "egress_rules"                             : []
+                        },
+
+                        "security_lists": {
+                            "SL-KIX-LZ-PROD-PROJ-GENERIC-KEY": {
+                                "display_name"                         : "sl-kix-lz-prod-proj-generic",
+
+                                "ingress_rules": [
+                                    {
+                                        "description"                  : "ICMP type 3 code 4",
+                                        "src"                          : "0.0.0.0/0",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "icmp_code"                    : 4,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "ICMP type 3",
+                                        "src"                          : "10.0.64.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "Allow inbound ICMP type 8 (Echo) from Hub VCN",
+                                        "src"                          : "10.0.0.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 8,
+                                        "icmp_code"                    : 0,
+                                        "stateless"                    : false
+                                    }
+                                ],
+
+                                "egress_rules": [
+                                    {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over ALL protocols",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ALL",
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "Allow outbound traffic to Oracle Services Network over ALL protocols",
+                                        "dst"                          : "all-services",
+                                        "dst_type"                     : "SERVICE_CIDR_BLOCK",
+                                        "protocol"                     : "ALL",
+                                        "stateless"                    : false
+                                    }
+                                ]
+                            }
+                        },
+
+                        "network_security_groups": {
+                        },
+
+                        "vcn_specific_gateways": {
+                            "nat_gateways": {
+                                "NGW-KIX-LZ-PROD-PROJ-KEY": {
+                                    "display_name"                     : "ngw-kix-lz-prod-proj"
+                                }
+                            },
+
+                            "service_gateways": {
+                                "SGW-KIX-LZ-PROD-PROJ-KEY": {
+                                    "display_name"                     : "sgw-kix-lz-prod-proj",
+                                    "services"                         : "all-services"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+
+            "2-preprod": {
+                "category_compartment_id"                              : "CMP-LZ-PREPROD-NETWORK-KEY",
+
+                "vcns": {
+                    "VCN-KIX-LZ-PREPROD-PROJECTS-KEY": {
+                        "display_name"                                 : "vcn-kix-lz-preprod-projects",
+                        "cidr_blocks"                                  : ["10.0.128.0/21"],
+                        "dns_label"                                    : "vcnkixlzppproj",
+                        "block_nat_traffic"                            : false,
+                        "is_attach_drg"                                : false,
+                        "is_create_igw"                                : false,
+                        "is_ipv6enabled"                               : false,
+                        "is_oracle_gua_allocation_enabled"             : false,
+
+                        "subnets": {
+                            "SN-KIX-LZ-PREPROD-WEB-KEY": {
+                                "display_name"                         : "sn-kix-lz-preprod-web",
+                                "cidr_block"                           : "10.0.128.0/24",
+                                "dns_label"                            : "snkixlzppweb",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PREPROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PREPROD-PROJ-GENERIC-KEY"]
+                            },
+
+                            "SN-KIX-LZ-PREPROD-APP-KEY": {
+                                "display_name"                         : "sn-kix-lz-preprod-app",
+                                "cidr_block"                           : "10.0.129.0/24",
+                                "dns_label"                            : "snkixlzppapp",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PREPROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PREPROD-PROJ-GENERIC-KEY"]
+                            },
+
+                            "SN-KIX-LZ-PREPROD-DB-KEY": {
+                                "display_name"                         : "sn-kix-lz-preprod-db",
+                                "cidr_block"                           : "10.0.130.0/24",
+                                "dns_label"                            : "snkixlzppdb",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PREPROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PREPROD-PROJ-GENERIC-KEY"]
+                            },
+
+                            "SN-KIX-LZ-PREPROD-INFRA-KEY": {
+                                "display_name"                         : "sn-kix-lz-preprod-infra",
+                                "cidr_block"                           : "10.0.131.0/24",
+                                "dns_label"                            : "snkixlzppinfra",
+                                "dhcp_options_key"                     : "default_dhcp_options",
+                                "prohibit_internet_ingress"            : true,
+                                "prohibit_public_ip_on_vnic"           : true,
+                                "route_table_key"                      : "RT-KIX-LZ-PREPROD-PROJ-GENERIC-KEY",
+                                "security_list_keys"                   : ["SL-KIX-LZ-PREPROD-PROJ-GENERIC-KEY"]
+                            }
+                        },
+
+                        "route_tables": {
+                            "RT-KIX-LZ-PREPROD-PROJ-GENERIC-KEY": {
+                                "display_name"                         : "rt-kix-lz-preprod-proj-generic",
+
+                                "route_rules": {
+                                    "rr-kix-natgw": {
+                                        "description"                  : "Route to the Internet through NAT GW",
+                                        "destination"                  : "0.0.0.0/0",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "NGW-KIX-LZ-PREPROD-PROJ-KEY"
+                                    },
+
+                                    "rr-kix-prod-projects": {
+                                        "description"                  : "Route to the VCN Prod Projects through DRG",
+                                        "destination"                  : "10.0.64.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-hub": {
+                                        "description"                  : "Route to the Hub VCN through DRG",
+                                        "destination"                  : "10.0.0.0/21",
+                                        "destination_type"             : "CIDR_BLOCK",
+                                        "network_entity_key"           : "DRG-KIX-LZ-HUB-KEY"
+                                    },
+
+                                    "rr-kix-sgw": {
+                                        "description"                  : "Route to Oracle Services Network through Service GW",
+                                        "destination"                  : "all-services",
+                                        "destination_type"             : "SERVICE_CIDR_BLOCK",
+                                        "network_entity_key"           : "SGW-KIX-LZ-PREPROD-PROJ-KEY"
+                                    }
+                                }
+                            }
+                        },
+
+                        "default_security_list": {
+                            "ingress_rules"                            : [],
+                            "egress_rules"                             : []
+                        },
+
+                        "security_lists": {
+                            "SL-KIX-LZ-PREPROD-PROJ-GENERIC-KEY": {
+                                "display_name"                         : "sl-kix-lz-preprod-proj-generic",
+
+                                "ingress_rules": [
+                                    {
+                                        "description"                  : "ICMP type 3 code 4",
+                                        "src"                          : "0.0.0.0/0",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "icmp_code"                    : 4,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "ICMP type 3",
+                                        "src"                          : "10.0.128.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 3,
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "Allow inbound ICMP type 8 (Echo) from Hub VCN",
+                                        "src"                          : "10.0.0.0/21",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ICMP",
+                                        "icmp_type"                    : 8,
+                                        "icmp_code"                    : 0,
+                                        "stateless"                    : false
+                                    }
+                                ],
+
+                                "egress_rules": [
+                                    {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over ALL protocols",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "ALL",
+                                        "stateless"                    : false
+                                    },
+                                    {
+                                        "description"                  : "Allow outbound traffic to Oracle Services Network over ALL protocols",
+                                        "dst"                          : "all-services",
+                                        "dst_type"                     : "SERVICE_CIDR_BLOCK",
+                                        "protocol"                     : "ALL",
+                                        "stateless"                    : false
+                                    }
+                                ]
+                            }
+                        },
+
+                        "network_security_groups": {
+                        },
+
+                        "vcn_specific_gateways": {
+                            "nat_gateways": {
+                                "NGW-KIX-LZ-PREPROD-PROJ-KEY": {
+                                    "display_name"                     : "ngw-kix-lz-preprod-proj"
+                                }
+                            },
+
+                            "service_gateways": {
+                                "SGW-KIX-LZ-PREPROD-PROJ-KEY": {
+                                    "display_name"                     : "sgw-kix-lz-preprod-proj",
+                                    "services"                         : "all-services"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

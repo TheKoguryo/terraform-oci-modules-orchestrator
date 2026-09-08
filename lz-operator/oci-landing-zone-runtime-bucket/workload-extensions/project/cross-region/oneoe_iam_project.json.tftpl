@@ -1,0 +1,178 @@
+{
+    "compartments_configuration": {
+        "enable_delete"                                    : "true",
+
+        "compartments": {
+            "CMP-LZ-PREPROD-${upper(project_name)}-KEY": {
+                "name"                                     : "cmp-lz-preprod-${project_name}",
+                "description"                              : "Pre-Production environment, ${project_display_name} compartment",
+                "parent_id"                                : "CMP-LZ-PREPROD-PROJECTS-KEY"
+            },
+
+            "CMP-LZ-PROD-${upper(project_name)}-KEY": {
+                "name"                                     : "cmp-lz-prod-${project_name}",
+                "description"                              : "Production environment, ${project_display_name} compartment",
+                "parent_id"                                : "CMP-LZ-PROD-PROJECTS-KEY"
+            }
+        }
+    },
+
+    "identity_domain_groups_configuration": {
+        "default_identity_domain_id"                           : "COMMON-DOMAIN",
+        "ignore_external_membership_updates"                   : true,
+
+        "groups": {
+            "GRP-LZ-PREPROD-${upper(project_name)}-ADMIN-KEY": {
+                "name"                                         : "grp-lz-preprod-${project_name}-admin",
+                "description"                                  : "Landing Zone Pre-Production environment, ${project_display_name} administration access group."
+            },
+
+            "GRP-LZ-PROD-${upper(project_name)}-ADMIN-KEY": {
+                "name"                                         : "grp-lz-prod-${project_name}-admin",
+                "description"                                  : "Landing Zone Production environment, ${project_display_name} administration access group."
+            }
+        }
+    },
+
+    "policies_configuration": {
+        "enable_cis_benchmark_checks"                          : "false",
+
+        "supplied_policies": {
+            "PCY-LZ-PREPROD-${upper(project_name)}-ADMIN-KEY": {
+                "name"                                         : "pcy-lz-preprod-${project_name}-admin",
+                "description"                                  : "Grants grp-lz-preprod-${project_name}-admin administration access in the ${project_display_name} compartment in the Pre-Production environment.",
+                "compartment_id"                               : "CMP-LZ-PREPROD-${upper(project_name)}-KEY",
+
+                "statements": [
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read all-resources in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read bucket in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to inspect object in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read audit-events in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read work-requests in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read instance-agent-plugins in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use network-security-groups in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use load-balancers in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use vnics in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use key-delegate in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage api-gateway-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage streams in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage cluster-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage alarms in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage metrics in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage logging-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage instance-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage volume-family in compartment cmp-lz-preprod-${project_name} where all{request.permission != 'VOLUME_BACKUP_DELETE', request.permission != 'VOLUME_DELETE', request.permission != 'BOOT_VOLUME_BACKUP_DELETE'}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage object-family in compartment cmp-lz-preprod-${project_name} where all{request.permission != 'OBJECT_DELETE', request.permission != 'BUCKET_DELETE'}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage file-family in compartment cmp-lz-preprod-${project_name} where all{request.permission != 'FILE_SYSTEM_DELETE', request.permission != 'MOUNT_TARGET_DELETE', request.permission != 'EXPORT_SET_DELETE', request.permission != 'FILE_SYSTEM_DELETE_SNAPSHOT', request.permission != 'FILE_SYSTEM_NFSv3_UNEXPORT'}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage repos in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage orm-stacks in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage orm-jobs in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage orm-config-source-providers in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage bastion-session in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage cloudevents-rules in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage keys in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage secret-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage database-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage autonomous-database-family in compartment cmp-lz-preprod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage data-safe-family in compartment cmp-lz-preprod-${project_name}"
+                ]
+            },
+
+            "PCY-LZ-PREPROD-${upper(project_name)}-ADMIN-NET-KEY": {
+                "name"                                         : "pcy-lz-preprod-${project_name}-admin-net",
+                "description"                                  : "Grants grp-lz-preprod-${project_name}-admin shared network resource usage in the Pre-Production environment network compartment.",
+                "compartment_id"                               : "CMP-LZ-PREPROD-NETWORK-KEY",
+
+                "statements": [
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use virtual-network-family in compartment cmp-lz-preprod-network",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use subnets in compartment cmp-lz-preprod-network",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use vnics in compartment cmp-lz-preprod-network",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage private-ips in compartment cmp-lz-preprod-network"
+                ]
+            },
+
+            "PCY-LZ-PREPROD-${upper(project_name)}-ADMIN-SEC-KEY": {
+                "name"                                         : "pcy-lz-preprod-${project_name}-admin-sec",
+                "description"                                  : "Grants grp-lz-preprod-${project_name}-admin shared security resource usage in the Pre-Production environment security compartment.",
+                "compartment_id"                               : "CMP-LZ-PREPROD-SECURITY-KEY",
+
+                "statements": [
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read ons-topics in compartment cmp-lz-preprod-security",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use vaults in compartment cmp-lz-preprod-security",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to manage instance-images in compartment cmp-lz-preprod-security",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use vss-family in compartment cmp-lz-preprod-security",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to use bastion in compartment cmp-lz-preprod-security",
+                    "allow group 'id_lz_common'/'grp-lz-preprod-${project_name}-admin' to read logging-family in compartment cmp-lz-preprod-security"
+                ]
+            },
+
+            "PCY-LZ-PROD-${upper(project_name)}-ADMIN-KEY": {
+                "name"                                         : "pcy-lz-prod-${project_name}-admin",
+                "description"                                  : "Grants grp-lz-prod-${project_name}-admin administration access in the ${project_display_name} compartment in the Production environment.",
+                "compartment_id"                               : "CMP-LZ-PROD-${upper(project_name)}-KEY",
+
+                "statements": [
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read all-resources in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read bucket in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to inspect object in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read audit-events in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read work-requests in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read instance-agent-plugins in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use network-security-groups in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use load-balancers in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use vnics in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use key-delegate in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage api-gateway-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage streams in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage cluster-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage alarms in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage metrics in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage logging-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage instance-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage volume-family in compartment cmp-lz-prod-${project_name} where all{request.permission != 'VOLUME_BACKUP_DELETE', request.permission != 'VOLUME_DELETE', request.permission != 'BOOT_VOLUME_BACKUP_DELETE'}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage object-family in compartment cmp-lz-prod-${project_name} where all{request.permission != 'OBJECT_DELETE', request.permission != 'BUCKET_DELETE'}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage file-family in compartment cmp-lz-prod-${project_name} where all{request.permission != 'FILE_SYSTEM_DELETE', request.permission != 'MOUNT_TARGET_DELETE', request.permission != 'EXPORT_SET_DELETE', request.permission != 'FILE_SYSTEM_DELETE_SNAPSHOT', request.permission != 'FILE_SYSTEM_NFSv3_UNEXPORT'}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage repos in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage orm-stacks in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage orm-jobs in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage orm-config-source-providers in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage bastion-session in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage cloudevents-rules in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage keys in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage secret-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage database-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage autonomous-database-family in compartment cmp-lz-prod-${project_name}",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage data-safe-family in compartment cmp-lz-prod-${project_name}"
+                ]
+            },
+
+            "PCY-LZ-PROD-${upper(project_name)}-ADMIN-NET-KEY": {
+                "name"                                         : "pcy-lz-prod-${project_name}-admin-net",
+                "description"                                  : "Grants grp-lz-prod-${project_name}-admin shared network resource usage in the Production environment network compartment.",
+                "compartment_id"                               : "CMP-LZ-PROD-NETWORK-KEY",
+
+                "statements": [
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use virtual-network-family in compartment cmp-lz-prod-network",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use subnets in compartment cmp-lz-prod-network",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use vnics in compartment cmp-lz-prod-network",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage private-ips in compartment cmp-lz-prod-network"
+                ]
+            },
+
+            "PCY-LZ-PROD-${upper(project_name)}-ADMIN-SEC-KEY": {
+                "name"                                         : "pcy-lz-prod-${project_name}-admin-sec",
+                "description"                                  : "Grants grp-lz-prod-${project_name}-admin shared security resource usage in the Production environment security compartment.",
+                "compartment_id"                               : "CMP-LZ-PROD-SECURITY-KEY",
+
+                "statements": [
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read ons-topics in compartment cmp-lz-prod-security",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use vaults in compartment cmp-lz-prod-security",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to manage instance-images in compartment cmp-lz-prod-security",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use vss-family in compartment cmp-lz-prod-security",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to use bastion in compartment cmp-lz-prod-security",
+                    "allow group 'id_lz_common'/'grp-lz-prod-${project_name}-admin' to read logging-family in compartment cmp-lz-prod-security"
+                ]
+            }
+        }
+    }
+}

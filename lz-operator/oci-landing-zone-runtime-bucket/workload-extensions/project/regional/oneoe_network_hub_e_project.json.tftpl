@@ -1,0 +1,274 @@
+{
+    "network_configuration": {
+        "default_compartment_id"                                       : "CMP-LZ-NETWORK-KEY",
+        "default_enable_cis_checks"                                    : false,
+
+        "network_configuration_categories": {
+            "1-prod": {
+                "category_compartment_id"                              : "CMP-LZ-PROD-NETWORK-KEY",
+
+                "inject_into_existing_vcns": {
+                    "VCN-${upper(region_short_name)}-LZ-PROD-PROJECTS-KEY": {
+                        "vcn_id"                                       : "VCN-${upper(region_short_name)}-LZ-PROD-PROJECTS-KEY",
+
+                        "network_security_groups": {
+                            "NSG-${upper(region_short_name)}-LZ-PROD-${upper(project_name)}-APP-KEY": {
+                                "display_name"                         : "nsg-${region_short_name}-lz-prod-${project_name}-app",
+                                "compartment_id"                       : "CMP-LZ-PROD-${upper(project_name)}-KEY",
+
+                                "ingress_rules": {
+                                    "http_80": {
+                                        "description"                  : "Allow inbound from NSG nsg-${region_short_name}-lz-prod-${project_name}-web over HTTP",
+                                        "src"                          : "NSG-${upper(region_short_name)}-LZ-PROD-${upper(project_name)}-WEB-KEY",
+                                        "src_type"                     : "NETWORK_SECURITY_GROUP",
+                                        "dst_port_min"                 : 80,
+                                        "dst_port_max"                 : 80,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "https_443": {
+                                        "description"                  : "Allow inbound from NSG nsg-${region_short_name}-lz-prod-${project_name}-web over HTTPS",
+                                        "src"                          : "NSG-${upper(region_short_name)}-LZ-PROD-${upper(project_name)}-WEB-KEY",
+                                        "src_type"                     : "NETWORK_SECURITY_GROUP",
+                                        "dst_port_min"                 : 443,
+                                        "dst_port_max"                 : 443,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "ssh_22": {
+                                        "description"                  : "Allow inbound traffic from Hub management subnet over SSH",
+                                        "src"                          : "10.0.1.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 22,
+                                        "dst_port_max"                 : 22,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            },
+
+                            "NSG-${upper(region_short_name)}-LZ-PROD-${upper(project_name)}DB-KEY": {
+                                "display_name"                         : "nsg-${region_short_name}-lz-prod-${project_name}-db",
+                                "compartment_id"                       : "CMP-LZ-PROD-${upper(project_name)}-KEY",
+
+                                "ingress_rules": {
+                                    "db_1521": {
+                                        "description"                  : "Allow inbound from NSG nsg-${region_short_name}-lz-prod-${project_name}-app over TCP 1521",
+                                        "src"                          : "NSG-${upper(region_short_name)}-LZ-PROD-${upper(project_name)}-APP-KEY",
+                                        "src_type"                     : "NETWORK_SECURITY_GROUP",
+                                        "dst_port_min"                 : 1521,
+                                        "dst_port_max"                 : 1521,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            },
+
+                            "NSG-${upper(region_short_name)}-LZ-PROD-${upper(project_name)}-WEB-KEY": {
+                                "display_name"                         : "nsg-${region_short_name}-lz-prod-${project_name}-web",
+                                "compartment_id"                       : "CMP-LZ-PROD-${upper(project_name)}-KEY",
+
+                                "ingress_rules": {
+                                    "http_80": {
+                                        "description"                  : "Allow inbound traffic from Hub LB subnet over HTTP",
+                                        "src"                          : "10.0.0.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 80,
+                                        "dst_port_max"                 : 80,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "https_443": {
+                                        "description"                  : "Allow inbound traffic from Hub LB subnet over HTTPS",
+                                        "src"                          : "10.0.0.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 443,
+                                        "dst_port_max"                 : 443,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "ssh_22": {
+                                        "description"                  : "Allow inbound traffic from Hub management subnet over SSH",
+                                        "src"                          : "10.0.1.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 22,
+                                        "dst_port_max"                 : 22,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+
+            "2-preprod": {
+                "category_compartment_id"                              : "CMP-LZ-PREPROD-NETWORK-KEY",
+
+                "inject_into_existing_vcns": {
+                    "VCN-${upper(region_short_name)}-LZ-PREPROD-PROJECTS-KEY": {
+                        "vcn_id"                                       : "VCN-${upper(region_short_name)}-LZ-PREPROD-PROJECTS-KEY",
+
+                        "network_security_groups": {
+                            "NSG-${upper(region_short_name)}-LZ-PREPROD-${upper(project_name)}-WEB-KEY": {
+                                "display_name"                         : "nsg-${region_short_name}-lz-preprod-${project_name}-web",
+                                "compartment_id"                       : "CMP-LZ-PREPROD-${upper(project_name)}-KEY",
+
+                                "ingress_rules": {
+                                    "http_80": {
+                                        "description"                  : "Allow inbound traffic from Hub LB subnet over HTTP",
+                                        "src"                          : "10.0.0.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 80,
+                                        "dst_port_max"                 : 80,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "https_443": {
+                                        "description"                  : "Allow inbound traffic from Hub LB subnet over HTTPS",
+                                        "src"                          : "10.0.0.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 443,
+                                        "dst_port_max"                 : 443,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "ssh_22": {
+                                        "description"                  : "Allow inbound traffic from Hub management subnet over SSH",
+                                        "src"                          : "10.0.1.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 22,
+                                        "dst_port_max"                 : 22,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            },
+
+                            "NSG-${upper(region_short_name)}-LZ-PREPROD-${upper(project_name)}-APP-KEY": {
+                                "display_name"                         : "nsg-${region_short_name}-lz-preprod-${project_name}-app",
+                                "compartment_id"                       : "CMP-LZ-PREPROD-${upper(project_name)}-KEY",
+
+                                "ingress_rules": {
+                                    "http_80": {
+                                        "description"                  : "Allow inbound from NSG nsg-${region_short_name}-lz-preprod-${project_name}-web over HTTP",
+                                        "src"                          : "NSG-${upper(region_short_name)}-LZ-PREPROD-${upper(project_name)}-WEB-KEY",
+                                        "src_type"                     : "NETWORK_SECURITY_GROUP",
+                                        "dst_port_min"                 : 80,
+                                        "dst_port_max"                 : 80,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "https_443": {
+                                        "description"                  : "Allow inbound from NSG nsg-${region_short_name}-lz-preprod-${project_name}-web over HTTPS",
+                                        "src"                          : "NSG-${upper(region_short_name)}-LZ-PREPROD-${upper(project_name)}-WEB-KEY",
+                                        "src_type"                     : "NETWORK_SECURITY_GROUP",
+                                        "dst_port_min"                 : 443,
+                                        "dst_port_max"                 : 443,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    },
+
+                                    "ssh_22": {
+                                        "description"                  : "Allow inbound traffic from Hub management subnet over SSH",
+                                        "src"                          : "10.0.1.0/24",
+                                        "src_type"                     : "CIDR_BLOCK",
+                                        "dst_port_min"                 : 22,
+                                        "dst_port_max"                 : 22,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            },
+
+                            "NSG-${upper(region_short_name)}-LZ-PREPROD-${upper(project_name)}DB-KEY": {
+                                "display_name"                         : "nsg-${region_short_name}-lz-preprod-${project_name}-db",
+                                "compartment_id"                       : "CMP-LZ-PREPROD-${upper(project_name)}-KEY",
+
+                                "ingress_rules": {
+                                    "db_1521": {
+                                        "description"                  : "Allow inbound from NSG nsg-${region_short_name}-lz-preprod-${project_name}-app over TCP 1521",
+                                        "src"                          : "NSG-${upper(region_short_name)}-LZ-PREPROD-${upper(project_name)}-APP-KEY",
+                                        "src_type"                     : "NETWORK_SECURITY_GROUP",
+                                        "dst_port_min"                 : 1521,
+                                        "dst_port_max"                 : 1521,
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                },
+
+                                "egress_rules": {
+                                    "anywhere": {
+                                        "description"                  : "Allow all outbound traffic to 0.0.0.0/0 over TCP",
+                                        "dst"                          : "0.0.0.0/0",
+                                        "dst_type"                     : "CIDR_BLOCK",
+                                        "protocol"                     : "TCP",
+                                        "stateless"                    : false
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
